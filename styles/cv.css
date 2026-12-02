@@ -138,6 +138,7 @@ a:focus-visible {
 
 .body { min-width: 0; }
 .body p, .body ul { max-width: 74ch; }
+.body p, .body li, .specs > div { text-wrap: pretty; }
 
 .lede { font-size: calc(10 * var(--pt)); line-height: 1.42; }
 
@@ -290,4 +291,5 @@ a:focus-visible {
     box-shadow: none;
   }
   a { text-decoration: none; }
+  .screen-only { display: none; }
 }

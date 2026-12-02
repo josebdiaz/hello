@@ -6,7 +6,7 @@ A one-page CV as static HTML: a web page on GitHub Pages and a one-page Letter P
 
 - `index.html`: the CV content, currently tailored for the BEX Website Content Coordinator role at Colgate-Palmolive.
 - `styles/cv.css`: the layout. Shared by every version; you shouldn't need to edit it to change content.
-- `Jose-Bolanos-CV.pdf`: the exported PDF. It's added, along with a download link on the page, once the design is locked.
+- `Jose-Bolanos-CV.pdf`: the exported one-page Letter PDF with Graphik embedded, linked from the page.
 
 ## Tailoring for a new posting
 
