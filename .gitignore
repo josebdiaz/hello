@@ -1,0 +1,8 @@
+.impeccable/review/
+.impeccable/reference/
+.impeccable/mocks/
+.impeccable/config.local.json
+fonts/
+*.otf
+*.ttf
+.DS_Store

@@ -1,0 +1,293 @@
+/* Jose Bolaños Díaz CV
+   One Letter page in print; the same sheet scaled up on screen.
+   Every size is a multiple of --pt, so print and screen stay identical in proportion. */
+
+@font-face {
+  font-family: "Graphik";
+  font-weight: 400;
+  font-style: normal;
+  src: local("Graphik-Regular"), local("Graphik Regular"), local("Graphik");
+}
+@font-face {
+  font-family: "Graphik";
+  font-weight: 600;
+  font-style: normal;
+  src: local("Graphik-Semibold"), local("Graphik Semibold");
+}
+
+:root {
+  --pt: 1.6px;                 /* screen: the sheet at 120% of print size */
+  --ink: #15171c;
+  --ink-2: #464b56;            /* secondary text on paper, 8.6:1 */
+  --rule: #15171c;
+  --paper: #ffffff;
+  --cobalt: #2337c6;
+  --on-cobalt: #ffffff;
+  --on-cobalt-2: #ccd3fa;      /* secondary text on the band, tinted from the cobalt */
+  --ground: #e6e7eb;
+
+  --page-w: calc(612 * var(--pt));
+  --page-h: calc(792 * var(--pt));
+  --margin-x: calc(40 * var(--pt));
+  --label-w: calc(118 * var(--pt));
+  --gutter: calc(16 * var(--pt));
+
+  --font: "Graphik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: calc(9.25 * var(--pt));
+  line-height: 1.38;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  padding: calc(28 * var(--pt)) 16px calc(40 * var(--pt));
+}
+
+::selection { background: var(--cobalt); color: var(--on-cobalt); }
+
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
+h1, h2, h3, h4 { font-weight: 600; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.22em;
+}
+a:hover { text-decoration-thickness: 0.12em; }
+a:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.band a:focus-visible { outline-color: var(--on-cobalt); }
+
+
+/* The sheet */
+.sheet {
+  position: relative;
+  width: var(--page-w);
+  min-height: var(--page-h);
+  margin: 0 auto;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(21 23 28 / 0.08), 0 calc(14 * var(--pt)) calc(40 * var(--pt)) rgb(21 23 28 / 0.12);
+  padding-bottom: calc(30 * var(--pt));
+}
+
+/* Band: the one field of colour */
+.band {
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+  padding: calc(22 * var(--pt)) var(--margin-x) calc(14 * var(--pt));
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.name {
+  font-size: calc(30 * var(--pt));
+  line-height: 1.05;
+  letter-spacing: -0.018em;
+}
+.role {
+  margin-top: calc(6 * var(--pt));
+  font-size: calc(10.5 * var(--pt));
+  line-height: 1.3;
+}
+.role .sep { color: var(--on-cobalt-2); white-space: pre; }
+.nw { white-space: nowrap; }
+.contact {
+  list-style: none;
+  padding: 0;
+  margin-top: calc(13 * var(--pt));
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(4 * var(--pt)) calc(18 * var(--pt));
+  font-size: calc(8.25 * var(--pt));
+  color: var(--on-cobalt-2);
+}
+.contact a { color: var(--on-cobalt); }
+
+/* Sections: margin label + content column, opened by a hairline */
+.part {
+  display: grid;
+  grid-template-columns: var(--label-w) 1fr;
+  column-gap: var(--gutter);
+  margin: calc(10 * var(--pt)) var(--margin-x) 0;
+  padding-top: calc(7 * var(--pt));
+  border-top: calc(0.5 * var(--pt)) solid var(--rule);
+}
+.part:first-of-type { margin-top: calc(16 * var(--pt)); }
+
+.label {
+  font-size: calc(10.5 * var(--pt));
+  line-height: 1.3;
+}
+.num {
+  color: var(--cobalt);
+  margin-right: 0.35em;
+}
+
+.body { min-width: 0; }
+.body p, .body ul { max-width: 74ch; }
+
+.lede { font-size: calc(10 * var(--pt)); line-height: 1.42; }
+
+/* Type steps: org 11.5/600 > title 9.5/600 > body 9.25/400 > meta 8.25/400 in ink-2 */
+.org {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--gutter);
+}
+.org-name {
+  font-size: calc(11.5 * var(--pt));
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.org-name .unit { font-weight: 400; color: var(--ink-2); margin-left: 0.25em; }
+.where, .dates, .title .note {
+  font-size: calc(8.25 * var(--pt));
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.dates { font-variant-numeric: tabular-nums; }
+.title {
+  font-size: calc(9.5 * var(--pt));
+  line-height: calc(13 * var(--pt));
+}
+.title .note { margin-left: 0.5em; }
+
+/* Timeline: dates sit in the margin column, a hairline rail runs down the gutter,
+   and each entry gets a node. Filled = current, open = past. */
+.timeline {
+  --rail-x: calc(-0.5 * var(--gutter));
+  --node: calc(5 * var(--pt));
+  --node-top: calc((13 * var(--pt) - var(--node)) / 2);
+  position: relative;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--rail-x) - 0.25 * var(--pt));
+  top: calc(11.5 * var(--pt) * 1.3 + 5 * var(--pt) + var(--node-top) + var(--node) / 2);
+  bottom: 0;
+  border-left: calc(0.5 * var(--pt)) solid var(--ink-2);
+}
+.org + .job { margin-top: calc(5 * var(--pt)); }
+.job + .job { margin-top: calc(7 * var(--pt)); }
+.job + .org { margin-top: calc(10 * var(--pt)); }
+.job { position: relative; }
+.job::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--rail-x) - var(--node) / 2);
+  top: var(--node-top);
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 calc(0.75 * var(--pt)) var(--ink);
+}
+.job.is-current::before { background: var(--ink); }
+.job:last-child::after {
+  /* stop the rail at the oldest entry's node */
+  content: "";
+  position: absolute;
+  left: calc(var(--rail-x) - var(--pt));
+  width: calc(2 * var(--pt));
+  top: calc(var(--node-top) + var(--node));
+  bottom: 0;
+  background: var(--paper);
+}
+.job .dates {
+  position: absolute;
+  top: 0;
+  right: calc(100% + var(--gutter));
+  width: var(--label-w);
+  line-height: calc(13 * var(--pt));
+}
+
+.job ul {
+  list-style: none;
+  padding: 0;
+  margin-top: calc(2 * var(--pt));
+}
+.job li {
+  position: relative;
+  padding-left: calc(10 * var(--pt));
+}
+.job li + li { margin-top: calc(2 * var(--pt)); }
+.job li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--ink-2);
+}
+
+/* Spec lists: run-in term, then the values, one line per group */
+.specs > div + div { margin-top: calc(2 * var(--pt)); }
+.specs { font-size: calc(8.5 * var(--pt)); line-height: 1.4; }
+.specs dt, .specs dd { display: inline; }
+.specs dt { font-weight: 600; margin-right: 0.5em; }
+.specs dd { margin: 0; }
+
+/* Running folio, as at the foot of a standards manual */
+.folio {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  bottom: calc(14 * var(--pt));
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(7.5 * var(--pt));
+  color: var(--ink-2);
+}
+
+/* Narrow screens: the label sits above its content */
+@media screen and (max-width: 1040px) {
+  :root { --pt: 1.333px; }
+}
+@media screen and (max-width: 860px) {
+  :root {
+    --pt: 1.75px;
+    --margin-x: 16px;
+    --gutter: 12px;
+  }
+  body { padding: 0 0 40px; background: var(--paper); }
+  .role-a, .role-b { display: block; }
+  .role .sep { display: none; }
+  .title .note { display: block; margin-left: 0; }
+  .folio { position: static; margin: 28px 16px 0; flex-direction: column; gap: 2px; }
+  .sheet { width: auto; min-height: 0; box-shadow: none; }
+  .band { padding: 28px 16px 18px; }
+  .part { grid-template-columns: 1fr; row-gap: 6px; }
+  .org { flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
+  .timeline { padding-left: 18px; --rail-x: -12px; }
+  .job .dates { position: static; width: auto; display: block; }
+  .job::before { top: calc(13 * var(--pt) + var(--node-top)); }
+  .job:last-child::after { top: calc(13 * var(--pt) + var(--node-top) + var(--node)); }
+  .timeline::before { left: calc(6px - 0.25 * var(--pt)); top: calc(13 * var(--pt) + var(--node-top)); }
+}
+
+/* Print: exactly one Letter page */
+@page { size: Letter; margin: 0; }
+@media print {
+  :root { --pt: 1pt; }
+  body { background: var(--paper); padding: 0; }
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    box-shadow: none;
+  }
+  a { text-decoration: none; }
+}
