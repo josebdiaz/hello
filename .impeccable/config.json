@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "roles/director-innovacion-marca-propia.html"
+        ],
+        "createdAt": "2026-12-04T00:21:06.046Z",
+        "reason": "Claude: 'Cali, Colombia' repeats once per organisation row, the same location pattern as the base index.html and DESIGN.md Timeline component"
+      }
+    ]
+  }
+}
