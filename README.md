@@ -4,9 +4,10 @@ A one-page CV as static HTML: a web page on GitHub Pages and a one-page Letter P
 
 ## Files
 
-- `index.html`: the CV content, currently tailored for the BEX Website Content Coordinator role at Colgate-Palmolive.
+- `index.html`: the base CV content in English.
 - `roles/director-innovacion-marca-propia.html`: Spanish version tailored for the Director de Innovación y Estrategia de Marca Propia posting (Vía Siberia–Cota). No PDF exported yet.
-- `styles/cv.css`: the layout. Shared by every version; you shouldn't need to edit it to change content.
+- Note: `Jose-Bolanos-CV.pdf` still shows the previous design until it is re-exported.
+- `styles/cv.css`: the Swatch Book layout (a strip of colour chips beside a white working page). Shared by every version; you shouldn't need to edit it to change content.
 - `Jose-Bolanos-CV.pdf`: the exported one-page Letter PDF with Graphik embedded, linked from the page.
 
 ## Tailoring for a new posting
