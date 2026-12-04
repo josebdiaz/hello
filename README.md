@@ -5,8 +5,7 @@ A one-page CV as static HTML: a web page on GitHub Pages and a one-page Letter P
 ## Files
 
 - `index.html`: the base CV content in English.
-- `roles/director-innovacion-marca-propia.html`: Spanish version tailored for the Director de Innovación y Estrategia de Marca Propia posting (Vía Siberia–Cota). No PDF exported yet.
-- Note: `Jose-Bolanos-CV.pdf` still shows the previous design until it is re-exported.
+- `roles/director-innovacion-marca-propia.html`: Spanish version tailored for the Director de Innovación y Estrategia de Marca Propia posting (Vía Siberia–Cota). PDF: `roles/director-innovacion-marca-propia.pdf` (run the export script).
 - `styles/cv.css`: the Swatch Book layout (a strip of colour chips beside a white working page). Shared by every version; you shouldn't need to edit it to change content.
 - `Jose-Bolanos-CV.pdf`: the exported one-page Letter PDF with Graphik embedded, linked from the page.
 
@@ -22,4 +21,8 @@ The CV is set in Graphik (Regular and Semibold). No font files are in this repo,
 
 ## PDF export
 
-Open `index.html` in Chrome on a computer with Graphik installed, then Print, then Save as PDF. Set Paper to Letter, Margins to None, and turn on Background graphics. The stylesheet already sets Letter size with no margins.
+On a Mac with Graphik and Google Chrome installed, run:
+
+    sh scripts/export-pdf.sh
+
+It writes `Jose-Bolanos-CV.pdf` from `index.html` and a PDF next to every page in `roles/`, each one Letter page with the colours printed. Commit and push the PDFs afterwards.

@@ -190,7 +190,7 @@ a:focus-visible {
   gap: calc(10 * var(--pt));
 }
 .title { font-size: calc(9.5 * var(--pt)); line-height: 1.3; }
-.title .note { margin-left: calc(4 * var(--pt)); }
+.title .note { display: block; margin-top: calc(1 * var(--pt)); }
 
 .org + .job, .job + .job, .job + .steps, .steps + .across { margin-top: calc(9 * var(--pt)); }
 .job + .org, .across + .org { margin-top: calc(18 * var(--pt)); }
