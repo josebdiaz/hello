@@ -23,6 +23,6 @@ The CV is set in Graphik (Regular and Semibold). No font files are in this repo,
 
 On a Mac with Graphik and Google Chrome installed, run:
 
-    sh scripts/export-pdf.sh
+    sh scripts/export-pdf.sh --publish
 
-It writes `Jose-Bolanos-CV.pdf` from `index.html` and a PDF next to every page in `roles/`, each one Letter page with the colours printed. Commit and push the PDFs afterwards.
+It pulls the latest pages, writes `Jose-Bolanos-CV.pdf` from `index.html` and a PDF next to every page in `roles/`, each one Letter page with the colours printed, then commits and pushes them. Without `--publish` it only writes the files.

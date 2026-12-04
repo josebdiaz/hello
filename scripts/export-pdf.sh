@@ -1,12 +1,17 @@
 #!/bin/sh
-# Export every CV page to a one-page Letter PDF with Google Chrome.
-# Run it on a Mac where Graphik is installed, from anywhere:
-#   sh scripts/export-pdf.sh
-# Then commit and push the PDFs it writes.
+# Export every CV page to a one-page Letter PDF with Google Chrome,
+# so the "Download PDF" buttons always match the live pages.
+#
+# On a Mac where Graphik is installed:
+#   sh scripts/export-pdf.sh             write the PDFs only
+#   sh scripts/export-pdf.sh --publish   pull, write the PDFs, commit and push
 set -e
 
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
+
+PUBLISH=no
+[ "$1" = "--publish" ] && PUBLISH=yes
 
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 if [ ! -x "$CHROME" ]; then
@@ -15,8 +20,15 @@ if [ ! -x "$CHROME" ]; then
   exit 1
 fi
 
-if command -v fc-list >/dev/null 2>&1 && ! fc-list | grep -qi graphik; then
-  echo "Warning: Graphik does not look installed; the PDF will use the fallback font." >&2
+has_graphik() {
+  ls "$HOME/Library/Fonts" /Library/Fonts 2>/dev/null | grep -qi graphik && return 0
+  command -v fc-list >/dev/null 2>&1 && fc-list | grep -qi graphik && return 0
+  return 1
+}
+has_graphik || echo "Warning: Graphik does not look installed; the PDFs will use the fallback font." >&2
+
+if [ "$PUBLISH" = yes ]; then
+  git pull --ff-only
 fi
 
 export_page() {
@@ -33,3 +45,14 @@ export_page index.html Jose-Bolanos-CV.pdf
 for page in roles/*.html; do
   export_page "$page" "${page%.html}.pdf"
 done
+
+if [ "$PUBLISH" = yes ]; then
+  git add Jose-Bolanos-CV.pdf roles/*.pdf
+  if git diff --cached --quiet; then
+    echo "PDFs unchanged; nothing to publish."
+  else
+    git commit -m "Export PDFs"
+    git push
+    echo "Published. The Download PDF buttons update in a minute or two."
+  fi
+fi
